@@ -1,20 +1,32 @@
 package com.example.Login
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.Button
+import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+
 
 class Login : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        setContentView(R.layout.login)
+
+        val et_username: EditText = findViewById(R.id.et_username)
+        val et_password: EditText = findViewById(R.id.et_password)
+        val btn_login: Button = findViewById(R.id.btn_login)
+
+        btn_login.setOnClickListener {
+            val username = et_username.text.toString()
+
+            val pindah : Intent= Intent(this, Dashboard:: class.java)
+
+            pindah.putExtra("nama", username)
+
+            startActivity(pindah)
         }
+
+
+
     }
 }
